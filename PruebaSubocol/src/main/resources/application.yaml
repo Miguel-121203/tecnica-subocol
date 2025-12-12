@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: PruebaSubocol
+
+  datasource:
+    url: jdbc:h2:mem:orderdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+aws:
+  region: us-east-2
+  cognito:
+    userPoolId: us-east-2_YvkPMcehF
+    clientId: 7eorpjnfkda82a3m73fqa9anir
+    region: us-east-2
+  sqs:
+    queueUrl: https://sqs.us-east-2.amazonaws.com/060421969608/order-processing-queue
+    queueName: order-processing-queue
+
+logging:
+  level:
+    com.example: debug
+    software.amazon.awssdk: INFO
+

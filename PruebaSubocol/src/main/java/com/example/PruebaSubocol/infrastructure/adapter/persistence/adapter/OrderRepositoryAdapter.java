@@ -1,0 +1,31 @@
+package com.example.PruebaSubocol.infrastructure.adapter.persistence.adapter;
+
+import com.example.PruebaSubocol.domain.model.Order;
+import com.example.PruebaSubocol.domain.repository.OrderRepository;
+import com.example.PruebaSubocol.infrastructure.adapter.persistence.entity.OrderEntity;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+import java.util.Optional;
+
+@Component
+@RequiredArgsConstructor
+public class OrderRepositoryAdapter implements OrderRepository {
+    private final OrderRepository orderRepository;
+
+    private final OrderJpaRepository jpaRepository;
+    private final OrderMapper mapper;
+
+            @Override
+    public Order save(Order order) {
+                OrderEntity entity = mapper.toEntity(order);
+                OrderEntity savedEntity = jpaRepository.save(entity);
+                return mapper.toDomain(savedEntity);
+            }
+
+            @Override
+    public Optional<Order> findById(Long id) {
+                return jpaRepository.findById(id)
+                        .map(mapper::toDomain);
+            }
+}

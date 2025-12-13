@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Order {
-    private long id;
+    private Long id;
     private String productName;
     private Integer quantity;
     private Double totalAmount;

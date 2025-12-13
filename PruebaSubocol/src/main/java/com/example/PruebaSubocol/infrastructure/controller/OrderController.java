@@ -31,11 +31,11 @@ public class OrderController {
         return ResponseEntity.status(HttpStatus.CREATED).body(orderResponse);
     }
 
-    @GetMapping
-    public ResponseEntity<OrderResponse> getOrder(@PathVariable Long userId){
-        log.info("received get order request form user: {}",userId);
+    @GetMapping("/{id}")
+    public ResponseEntity<OrderResponse> getOrder(@PathVariable Long id){
+        log.info("received get order request form user: {}",id);
 
-        OrderResponse response = getOrderUseCase.execute(userId);
+        OrderResponse response = getOrderUseCase.execute(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 

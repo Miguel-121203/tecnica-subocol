@@ -1,7 +1,9 @@
-package com.example.PruebaSubocol.infrastructure.adapter.persistence.adapter;
+package com.example.PruebaSubocol.infrastructure.adapter.persistence;
 
 import com.example.PruebaSubocol.domain.model.Order;
 import com.example.PruebaSubocol.domain.repository.OrderRepository;
+import com.example.PruebaSubocol.infrastructure.adapter.persistence.adapter.OrderJpaRepository;
+import com.example.PruebaSubocol.infrastructure.adapter.persistence.adapter.OrderMapper;
 import com.example.PruebaSubocol.infrastructure.adapter.persistence.entity.OrderEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -11,8 +13,6 @@ import java.util.Optional;
 @Component
 @RequiredArgsConstructor
 public class OrderRepositoryAdapter implements OrderRepository {
-    private final OrderRepository orderRepository;
-
     private final OrderJpaRepository jpaRepository;
     private final OrderMapper mapper;
 

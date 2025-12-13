@@ -1,0 +1,17 @@
+target/
+!target/*.jar
+.mvn/
+.git/
+.gitignore
+README.md
+*.md
+.DS_Store
+.idea/
+*.iml
+*.log
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+build/

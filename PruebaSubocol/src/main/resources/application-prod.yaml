@@ -25,7 +25,7 @@ aws:
   cognito:
     userPoolId: ${COGNITO_USER_POOL_ID}
     clientId: ${COGNITO_CLIENT_ID}
-    region: ${AWS_REGION
+    region: ${AWS_REGION}
 
   sqs:
     queueUrl: ${SQS_QUEUE_URL}

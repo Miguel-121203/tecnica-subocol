@@ -5,6 +5,8 @@ import com.example.PruebaSubocol.application.dto.OrderResponse;
 import com.example.PruebaSubocol.application.service.MessagePublisher;
 import com.example.PruebaSubocol.domain.model.Order;
 import com.example.PruebaSubocol.domain.repository.OrderRepository;
+import com.example.PruebaSubocol.infrastructure.exception.ApiException;
+import com.example.PruebaSubocol.infrastructure.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -19,7 +21,10 @@ public class CreateOrderUseCase {
 
     @Transactional
     public OrderResponse execute(CreateOrderRequest request, String userId) {
-        log.info("Creating order for user: {}", userId);
+        if (request.getTotalAmount() <= 0) {
+            throw new ApiException(ErrorCode.INVALID_ORDER_AMOUNT,
+                    "Amount must be greater than 0");
+        }
 
         Order order = Order.builder()
                 .productName(request.getProductName())
@@ -30,10 +35,7 @@ public class CreateOrderUseCase {
         order.markAsPending();
 
         Order savedOrder = orderRepository.save(order);
-        log.info("Order created with ID: {}", savedOrder.getId());
-
         messagePublisher.publishOrderCreated(savedOrder);
-        log.info("Order message published to SQS for order ID: {}", savedOrder.getId());
 
         return OrderResponse.fromDomain(savedOrder);
     }

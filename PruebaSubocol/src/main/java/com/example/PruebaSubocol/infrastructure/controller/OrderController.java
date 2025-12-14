@@ -22,21 +22,25 @@ public class OrderController {
     private final GetOrderUseCase getOrderUseCase;
 
     @PostMapping
-    public ResponseEntity<OrderResponse> createOrder(@Valid @RequestBody CreateOrderRequest createOrderRequest, Authentication authentication) {
-
+    public ResponseEntity<OrderResponse> createOrder(
+            @Valid @RequestBody CreateOrderRequest request,
+            Authentication authentication) {
         String userId = authentication.getName();
-        log.info("received create order request form user: {}",userId);
-
-        OrderResponse orderResponse = createOrderUseCase.execute(createOrderRequest,userId);
-        return ResponseEntity.status(HttpStatus.CREATED).body(orderResponse);
+        log.info("Creating order for user: {}", userId);
+        OrderResponse response = createOrderUseCase.execute(request, userId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<OrderResponse> getOrder(@PathVariable Long id){
-        log.info("received get order request form user: {}",id);
-
+    public ResponseEntity<OrderResponse> getOrder(@PathVariable Long id) {
+        log.info("Fetching order: {}", id);
         OrderResponse response = getOrderUseCase.execute(id);
-        return ResponseEntity.status(HttpStatus.OK).body(response);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("OK");
     }
 
 }

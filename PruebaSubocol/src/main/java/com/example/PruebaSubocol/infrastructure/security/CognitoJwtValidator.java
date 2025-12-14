@@ -1,5 +1,7 @@
 package com.example.PruebaSubocol.infrastructure.security;
 
+import com.example.PruebaSubocol.infrastructure.exception.ApiException;
+import com.example.PruebaSubocol.infrastructure.exception.ErrorCode;
 import com.nimbusds.jose.JWSAlgorithm;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.jwk.source.RemoteJWKSet;
@@ -26,6 +28,12 @@ public class CognitoJwtValidator {
 
     public JWTClaimsSet validateToken(String token) {
         try {
+
+            if (token == null || token.isEmpty()) {
+                throw new ApiException(ErrorCode.JWT_VALIDATION_FAILED,
+                        "Token is empty");
+            }
+
             String jwkUrl = String.format(
                     "https://cognito-idp.%s.amazonaws.com/%s/.well-known/jwks.json",
                     region, userPoolId
@@ -44,9 +52,11 @@ public class CognitoJwtValidator {
             log.debug("Token validated successfully for user: {}", claimsSet.getSubject());
             return claimsSet;
 
+        } catch (ApiException e) {
+            throw e;
         } catch (Exception e) {
-            log.error("JWT validation failed", e);
-            throw new InvalidTokenException("Invalid JWT token", e);
+            throw new ApiException(ErrorCode.JWT_VALIDATION_FAILED,
+                    "Invalid JWT: " + e.getMessage());
         }
     }
 

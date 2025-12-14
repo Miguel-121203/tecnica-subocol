@@ -5,6 +5,8 @@ import com.example.PruebaSubocol.domain.repository.OrderRepository;
 import com.example.PruebaSubocol.infrastructure.adapter.persistence.adapter.OrderJpaRepository;
 import com.example.PruebaSubocol.infrastructure.adapter.persistence.adapter.OrderMapper;
 import com.example.PruebaSubocol.infrastructure.adapter.persistence.entity.OrderEntity;
+import com.example.PruebaSubocol.infrastructure.exception.ApiException;
+import com.example.PruebaSubocol.infrastructure.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -23,9 +25,13 @@ public class OrderRepositoryAdapter implements OrderRepository {
                 return mapper.toDomain(savedEntity);
             }
 
-            @Override
+    @Override
     public Optional<Order> findById(Long id) {
-                return jpaRepository.findById(id)
-                        .map(mapper::toDomain);
-            }
+        if (id == null || id <= 0) {
+            throw new ApiException(ErrorCode.INVALID_ORDER_AMOUNT,
+                    "Invalid order ID");
+        }
+        return jpaRepository.findById(id)
+                .map(mapper::toDomain);
+    }
 }

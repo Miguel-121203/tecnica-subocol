@@ -1,4 +1,5 @@
 package com.example.PruebaSubocol.infrastructure.security;
+
 import com.nimbusds.jwt.JWTClaimsSet;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -27,24 +28,30 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
 
+        String requestPath = request.getRequestURI();
+
+        if (requestPath.contains("/actuator/health") ||
+                requestPath.contains("/h2-console") ||
+                requestPath.contains("/api/orders/health")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         try {
             String authHeader = request.getHeader("Authorization");
 
             if (authHeader != null && authHeader.startsWith("Bearer ")) {
                 String token = authHeader.substring(7);
-
                 JWTClaimsSet claimsSet = jwtValidator.validateToken(token);
                 String userId = jwtValidator.extractUserId(claimsSet);
 
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(userId, null, new ArrayList<>());
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-
                 SecurityContextHolder.getContext().setAuthentication(authentication);
-                log.debug("User {} authenticated successfully", userId);
             }
         } catch (Exception e) {
-            log.error("Authentication failed", e);
+            log.error("Authentication failed: {}", e.getMessage());
             SecurityContextHolder.clearContext();
         }
 
